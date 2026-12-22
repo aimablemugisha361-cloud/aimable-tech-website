@@ -1,4 +1,3 @@
-update AIMABLE TECH website.
 
 <!DOCTYPE html>
 <html lang="en">
@@ -6,130 +5,308 @@ update AIMABLE TECH website.
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AIMABLE TECH Digital Academy</title>
+
 <style>
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
-header{background:#102b4e;padding:18px;text-align:center}
-.logo{font-size:27px;font-weight:bold;color:#36c5ff}
-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:15px}
-nav a{color:white;text-decoration:none;font-weight:bold}
-.hero{text-align:center;padding:65px 18px;background:linear-gradient(135deg,#102b4e,#075985)}
-.hero h1{font-size:35px}
-.hero p{line-height:1.7}
-button{background:#08a9e8;color:white;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
-section{padding:35px 18px;text-align:center}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1000px;margin:auto}
-.card{background:#142b46;padding:22px;border-radius:12px}
-.card h3{color:#38c5ff}
-.card button{margin-top:10px}
-#lesson{background:#102b4e;border-radius:12px;padding:20px;margin:20px auto;max-width:650px;display:none}
-input,textarea{width:90%;max-width:450px;padding:13px;margin:8px;border-radius:7px;border:0}
-footer{background:#102b4e;text-align:center;padding:25px}
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f7fb;
+  color: #17233c;
+}
+header {
+  background: #102b4e;
+  color: white;
+  padding: 18px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #19d6c1;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+button {
+  background: #08a9a0;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+button:hover {
+  background: #087c78;
+}
+.hero {
+  text-align: center;
+  padding: 65px 15px;
+  background: linear-gradient(135deg,#102b4e,#087c9e);
+  color: white;
+}
+.hero h1 {
+  font-size: 35px;
+}
+.hero p {
+  line-height: 1.7;
+}
+section {
+  padding: 35px 18px;
+  text-align: center;
+}
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: auto;
+}
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0001;
+}
+.card h3 {
+  color: #087c9e;
+}
+input {
+  padding: 13px;
+  width: 90%;
+  max-width: 400px;
+  border: 1px solid #aaa;
+  border-radius: 7px;
+  margin: 15px;
+}
+#lesson {
+  display: none;
+  background: white;
+  padding: 25px;
+  margin: 20px auto;
+  max-width: 800px;
+  border-radius: 12px;
+  text-align: left;
+}
+footer {
+  background: #102b4e;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">AIMABLE TECH</div>
-<p>Digital Academy | Learn. Create. Innovate.</p>
+  <div class="logo">💻 AIMABLE TECH</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#courses">Courses</a>
-<a href="#about">About</a>
-<a href="#contact">Contact</a>
-</nav>
-
 <div class="hero" id="home">
-<h1>Welcome to AIMABLE TECH</h1>
-<p>Your journey into Technology starts here.</p>
-<p>Learn programming, build websites and discover the power of AI.</p>
-<button onclick="document.getElementById('courses').scrollIntoView()">Start Learning</button>
+  <h1>Welcome to AIMABLE TECH</h1>
+  <h2>Digital Academy</h2>
+  <p>Learn Technology. Build Skills. Create Your Future.</p>
+  <button onclick="document.getElementById('courses').scrollIntoView()">
+    Start Learning
+  </button>
+</div>
+
+<section id="courses">
+  <h2>Our Programming Courses</h2>
+  <p>Choose a course and start learning today.</p>
+
+  <input type="text" id="search"
+  placeholder="Search courses..."
+  oninput="searchCourses()">
+
+  <div class="courses" id="courseList">
+
+    <div class="card">
+      <h3>HTML</h3>
+      <p>Learn how to create websites.</p>
+      <button onclick="openLesson('html')">Start Learning</button>
+    </div>
+
+    <div class="card">
+      <h3>CSS</h3>
+      <p>Learn how to design beautiful websites.</p>
+      <button onclick="openLesson('css')">Start Learning</button>
+    </div>
+
+    <div class="card">
+      <h3>JavaScript</h3>
+      <p>Learn how to make websites interactive.</p>
+      <button onclick="openLesson('js')">Start Learning</button>
+    </div>
+
+    <div class="card">
+      <h3>Python</h3>
+      <p>Learn programming from zero.</p>
+      <button onclick="openLesson('python')">Start Learning</button>
+    </div>
+
+    <div class="card">
+      <h3>Computer Basics</h3>
+      <p>Understand computers and technology.</p>
+      <button onclick="openLesson('computer')">Start Learning</button>
+    </div>
+
+    <div class="card">
+      <h3>Web Development</h3>
+      <p>Learn to build complete websites.</p>
+      <button onclick="openLesson('web')">Start Learning</button>
+    </div>
+
+  </div>
+</section>
+
+<div id="lesson">
+  <h2 id="lessonTitle"></h2>
+  <div id="lessonContent"></div>
+  <button onclick="closeLesson()">Close Lesson</button>
 </div>
 
 <section id="about">
-<h2>About Our Academy</h2>
-<p>AIMABLE TECH Digital Academy helps students and beginners learn technology and develop digital skills.</p>
-<p>Our mission is to help people learn, create and succeed through technology.</p>
-</section>
-
-<section id="courses">
-<h2>Our Courses</h2>
-<div class="cards">
-
-<div class="card">
-<h3>HTML</h3>
-<p>Learn how to create websites.</p>
-<button onclick="showLesson('HTML','HTML is used to create the structure of a website. Example: &lt;h1&gt;Hello World&lt;/h1&gt;')">Begin</button>
-</div>
-
-<div class="card">
-<h3>CSS</h3>
-<p>Learn website design and styling.</p>
-<button onclick="showLesson('CSS','CSS makes websites beautiful. Example: body { background: blue; }')">Begin</button>
-</div>
-
-<div class="card">
-<h3>JavaScript</h3>
-<p>Make websites interactive.</p>
-<button onclick="showLesson('JavaScript','JavaScript makes websites interactive. Example: alert(\"Hello World\");')">Begin</button>
-</div>
-
-<div class="card">
-<h3>Python</h3>
-<p>Discover programming and software development.</p>
-<button onclick="showLesson('Python','Python is a programming language. Example: print(\"Hello World\")')">Begin</button>
-</div>
-
-<div class="card">
-<h3>Artificial Intelligence</h3>
-<p>Discover the world of AI.</p>
-<button onclick="showLesson('Artificial Intelligence','AI helps computers perform tasks that normally require human intelligence.')">Begin</button>
-</div>
-
-<div class="card">
-<h3>Computer Basics</h3>
-<p>Learn essential computer skills.</p>
-<button onclick="showLesson('Computer Basics','Learn about computer hardware, software, files and the internet.')">Begin</button>
-</div>
-
-</div>
-<div id="lesson">
-<h2 id="lessonTitle"></h2>
-<p id="lessonText"></p>
-<button onclick="document.getElementById('lesson').style.display='none'">Close Lesson</button>
-</div>
+  <h2>About AIMABLE TECH</h2>
+  <p>
+    AIMABLE TECH Digital Academy is a learning platform
+    designed to help students and beginners develop
+    digital skills, programming knowledge and creativity.
+  </p>
+  <p>Our mission: Technology Education for Everyone.</p>
 </section>
 
 <section id="contact">
-<h2>Contact AIMABLE TECH</h2>
-<p>Have a question? Contact our academy.</p>
-<form action="mailto:aimabletech@gmail.com" method="post" enctype="text/plain">
-<input name="Name" placeholder="Your Name" required>
-<input name="Email" type="email" placeholder="Your Email" required>
-<textarea name="Message" placeholder="Your Message" required></textarea>
-<br>
-<button type="submit">Send Message</button>
-</form>
+  <h2>Contact Us</h2>
+  <p>Welcome to AIMABLE TECH Digital Academy.</p>
+  <p>Learn, Create and Innovate.</p>
 </section>
 
 <footer>
-<h3>AIMABLE TECH Digital Academy</h3>
-<p>Learn. Create. Innovate.</p>
-<p>© 2026 AIMABLE TECH. All Rights Reserved.</p>
+  <h3>AIMABLE TECH Digital Academy</h3>
+  <p>© 2026 AIMABLE TECH. All rights reserved.</p>
 </footer>
 
 <script>
-function showLesson(title,text){
-document.getElementById('lessonTitle').textContent=title;
-document.getElementById('lessonText').innerHTML=text;
-document.getElementById('lesson').style.display='block';
-document.getElementById('lesson').scrollIntoView();
+const lessons = {
+ html: {
+  title: "HTML - Lesson 1",
+  content: `
+  <h3>Introduction to HTML</h3>
+  <p>HTML means HyperText Markup Language.</p>
+  <p>It is used to create the structure of websites.</p>
+  <h4>Example:</h4>
+  <pre>&lt;h1&gt;Hello World&lt;/h1&gt;
+&lt;p&gt;Welcome to my website&lt;/p&gt;</pre>
+  <h4>Exercise</h4>
+  <p>What does HTML stand for?</p>
+  <p>Answer: HyperText Markup Language.</p>`
+ },
+ css: {
+  title: "CSS - Lesson 1",
+  content: `
+  <h3>Introduction to CSS</h3>
+  <p>CSS means Cascading Style Sheets.</p>
+  <p>It is used to style websites.</p>
+  <pre>h1 {
+ color: blue;
+ font-size: 30px;
+}</pre>
+  <h4>Exercise</h4>
+  <p>What is the purpose of CSS?</p>
+  <p>Answer: To style web pages.</p>`
+ },
+ js: {
+  title: "JavaScript - Lesson 1",
+  content: `
+  <h3>Introduction to JavaScript</h3>
+  <p>JavaScript makes websites interactive.</p>
+  <pre>alert("Hello World");</pre>
+  <h4>Exercise</h4>
+  <p>What is JavaScript used for?</p>
+  <p>Answer: Making websites interactive.</p>`
+ },
+ python: {
+  title: "Python - Lesson 1",
+  content: `
+  <h3>Introduction to Python</h3>
+  <p>Python is a programming language.</p>
+  <pre>print("Hello World")</pre>
+  <h4>Exercise</h4>
+  <p>What command displays text in Python?</p>
+  <p>Answer: print()</p>`
+ },
+ computer: {
+  title: "Computer Basics - Lesson 1",
+  content: `
+  <h3>Introduction to Computers</h3>
+  <p>A computer is an electronic device that processes data.</p>
+  <p>Examples of computer devices include desktop computers and laptops.</p>
+  <h4>Exercise</h4>
+  <p>Name two computer devices.</p>
+  <p>Answer: Desktop computer and laptop.</p>`
+ },
+ web: {
+  title: "Web Development - Lesson 1",
+  content: `
+  <h3>Introduction to Web Development</h3>
+  <p>Web development is the process of building websites.</p>
+  <p>HTML, CSS and JavaScript are important web technologies.</p>
+  <h4>Exercise</h4>
+  <p>Name three technologies used in web development.</p>
+  <p>Answer: HTML, CSS and JavaScript.</p>`
+ }
+};
+
+function openLesson(course) {
+  document.getElementById("lessonTitle").textContent =
+    lessons[course].title;
+  document.getElementById("lessonContent").innerHTML =
+    lessons[course].content;
+  document.getElementById("lesson").style.display = "block";
+  document.getElementById("lesson").scrollIntoView();
+}
+
+function closeLesson() {
+  document.getElementById("lesson").style.display = "none";
+}
+
+function searchCourses() {
+  let query = document.getElementById("search").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    card.style.display =
+      card.textContent.toLowerCase().includes(query)
+      ? "block" : "none";
+  });
 }
 </script>
 
 </body>
 </html>
+
 
 
