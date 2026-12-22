@@ -1,2 +1,134 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIMABLE TECH Digital Academy</title>
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#071426;color:white}
+header{background:#102b4e;padding:18px;text-align:center}
+.logo{font-size:27px;font-weight:bold;color:#36c5ff}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;padding:15px}
+nav a{color:white;text-decoration:none;font-weight:bold}
+.hero{text-align:center;padding:65px 18px;background:linear-gradient(135deg,#102b4e,#075985)}
+.hero h1{font-size:35px}
+.hero p{line-height:1.7}
+button{background:#08a9e8;color:white;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
+section{padding:35px 18px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;max-width:1000px;margin:auto}
+.card{background:#142b46;padding:22px;border-radius:12px}
+.card h3{color:#38c5ff}
+.card button{margin-top:10px}
+#lesson{background:#102b4e;border-radius:12px;padding:20px;margin:20px auto;max-width:650px;display:none}
+input,textarea{width:90%;max-width:450px;padding:13px;margin:8px;border-radius:7px;border:0}
+footer{background:#102b4e;text-align:center;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">AIMABLE TECH</div>
+<p>Digital Academy | Learn. Create. Innovate.</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#courses">Courses</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+<h1>Welcome to AIMABLE TECH</h1>
+<p>Your journey into Technology starts here.</p>
+<p>Learn programming, build websites and discover the power of AI.</p>
+<button onclick="document.getElementById('courses').scrollIntoView()">Start Learning</button>
+</div>
+
+<section id="about">
+<h2>About Our Academy</h2>
+<p>AIMABLE TECH Digital Academy helps students and beginners learn technology and develop digital skills.</p>
+<p>Our mission is to help people learn, create and succeed through technology.</p>
+</section>
+
+<section id="courses">
+<h2>Our Courses</h2>
+<div class="cards">
+
+<div class="card">
+<h3>HTML</h3>
+<p>Learn how to create websites.</p>
+<button onclick="showLesson('HTML','HTML is used to create the structure of a website. Example: &lt;h1&gt;Hello World&lt;/h1&gt;')">Begin</button>
+</div>
+
+<div class="card">
+<h3>CSS</h3>
+<p>Learn website design and styling.</p>
+<button onclick="showLesson('CSS','CSS makes websites beautiful. Example: body { background: blue; }')">Begin</button>
+</div>
+
+<div class="card">
+<h3>JavaScript</h3>
+<p>Make websites interactive.</p>
+<button onclick="showLesson('JavaScript','JavaScript makes websites interactive. Example: alert(\"Hello World\");')">Begin</button>
+</div>
+
+<div class="card">
+<h3>Python</h3>
+<p>Discover programming and software development.</p>
+<button onclick="showLesson('Python','Python is a programming language. Example: print(\"Hello World\")')">Begin</button>
+</div>
+
+<div class="card">
+<h3>Artificial Intelligence</h3>
+<p>Discover the world of AI.</p>
+<button onclick="showLesson('Artificial Intelligence','AI helps computers perform tasks that normally require human intelligence.')">Begin</button>
+</div>
+
+<div class="card">
+<h3>Computer Basics</h3>
+<p>Learn essential computer skills.</p>
+<button onclick="showLesson('Computer Basics','Learn about computer hardware, software, files and the internet.')">Begin</button>
+</div>
+
+</div>
+<div id="lesson">
+<h2 id="lessonTitle"></h2>
+<p id="lessonText"></p>
+<button onclick="document.getElementById('lesson').style.display='none'">Close Lesson</button>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact AIMABLE TECH</h2>
+<p>Have a question? Contact our academy.</p>
+<form action="mailto:aimabletech@gmail.com" method="post" enctype="text/plain">
+<input name="Name" placeholder="Your Name" required>
+<input name="Email" type="email" placeholder="Your Email" required>
+<textarea name="Message" placeholder="Your Message" required></textarea>
+<br>
+<button type="submit">Send Message</button>
+</form>
+</section>
+
+<footer>
+<h3>AIMABLE TECH Digital Academy</h3>
+<p>Learn. Create. Innovate.</p>
+<p>© 2026 AIMABLE TECH. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showLesson(title,text){
+document.getElementById('lessonTitle').textContent=title;
+document.getElementById('lessonText').innerHTML=text;
+document.getElementById('lesson').style.display='block';
+document.getElementById('lesson').scrollIntoView();
+}
+</script>
+
+</body>
+</html>
+
 
